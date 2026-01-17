@@ -151,7 +151,6 @@ const SpirographCanvas: React.FC<SpirographCanvasProps> = ({
       // 1. Outer Gear (Fixed Ring)
       drawGear(ctx, centerX, centerY, gearParams.outerGearTeeth, {
         module,
-        pressureAngle: gearParams.pressureAngle || 20,
         color: '#94a3b8',
         type: 'internal',
         showTooth: gearParams.showTooth
@@ -174,7 +173,6 @@ const SpirographCanvas: React.FC<SpirographCanvasProps> = ({
       
       drawGear(ctx, 0, 0, gearParams.innerGearTeeth, {
         module,
-        pressureAngle: gearParams.pressureAngle || 20,
         color: '#818cf8',
         type: 'external',
         showTooth: gearParams.showTooth

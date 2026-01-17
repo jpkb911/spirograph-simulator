@@ -6,7 +6,6 @@ export interface GearParameters {
   trailColor: string;      // HEX color
   trailWidth: number;      // Range: 1-10
   module: number;          // Range: 1-10 (Scaling factor)
-  pressureAngle: number;   // Range: 14.5-25 (Degrees)
   showTooth: boolean;      // Toggle precise tooth rendering
 }
 

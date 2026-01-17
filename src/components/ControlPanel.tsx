@@ -23,20 +23,28 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     onGearChange({ ...gearParams, [key]: value });
   };
 
+  const trailColors = [
+    { name: '宝石蓝', value: '#2563EB' },
+    { name: '红宝石', value: '#DC2626' },
+    { name: '翡翠绿', value: '#059669' },
+    { name: '紫水晶', value: '#7C3AED' },
+    { name: '琥珀金', value: '#D97706' },
+  ];
+
   return (
     <div className="bg-white dark:bg-zinc-800 p-6 rounded-xl shadow-lg w-full md:w-80 flex flex-col gap-6 h-fit max-h-[calc(100vh-2rem)] overflow-y-auto">
       <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-700 pb-4">
         <Settings className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-        <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100">Controls</h2>
+        <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100">控制面板</h2>
       </div>
 
       {/* Gear System */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Gear System</h3>
+        <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">齿轮系统</h3>
         
         <div className="space-y-2">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Outer Gear Teeth</span>
+            <span>定齿轮齿数</span>
             <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.outerGearTeeth}</span>
           </label>
           <input
@@ -51,7 +59,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
         <div className="space-y-2">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Inner Gear Teeth</span>
+            <span>动齿轮齿数</span>
             <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.innerGearTeeth}</span>
           </label>
           <input
@@ -66,7 +74,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
         <div className="space-y-2">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Module (Size)</span>
+            <span>模数 (大小)</span>
             <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.module}</span>
           </label>
           <input
@@ -79,31 +87,9 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
             className="w-full h-2 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
           />
         </div>
-
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Pressure Angle</span>
-            <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.pressureAngle}°</span>
-          </label>
-          <div className="flex gap-2">
-             {[14.5, 20, 25].map(angle => (
-               <button
-                 key={angle}
-                 onClick={() => handleChange('pressureAngle', angle)}
-                 className={`flex-1 py-1 text-xs rounded-md border transition-colors ${
-                   gearParams.pressureAngle === angle 
-                     ? 'bg-indigo-600 text-white border-indigo-600' 
-                     : 'border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-400 dark:hover:bg-zinc-700'
-                 }`}
-               >
-                 {angle}°
-               </button>
-             ))}
-          </div>
-        </div>
         
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Show Tooth Details</label>
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">显示齿形细节</label>
           <input 
             type="checkbox" 
             checked={gearParams.showTooth} 
@@ -115,11 +101,11 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
       {/* Hole Selection */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Pen Position</h3>
+        <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">画笔位置</h3>
         
         <div className="space-y-2">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Hole Distance</span>
+            <span>孔距 (相对半径)</span>
             <span className="text-indigo-600 dark:text-indigo-400 font-bold">{Math.round(gearParams.holeDistance * 100)}%</span>
           </label>
           <input
@@ -135,19 +121,20 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
       {/* Style & Speed */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Style & Speed</h3>
+        <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">样式与速度</h3>
         
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Trail Color</label>
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">轨迹颜色</label>
           <div className="flex gap-2 flex-wrap">
-            {['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEEAD', '#D4A5A5', '#9B59B6', '#3498DB'].map((color) => (
+            {trailColors.map((color) => (
               <button
-                key={color}
-                onClick={() => handleChange('trailColor', color)}
+                key={color.value}
+                onClick={() => handleChange('trailColor', color.value)}
+                title={color.name}
                 className={`w-6 h-6 rounded-full border-2 transition-transform hover:scale-110 ${
-                  gearParams.trailColor === color ? 'border-zinc-600 dark:border-zinc-200 scale-110' : 'border-transparent'
+                  gearParams.trailColor === color.value ? 'border-zinc-600 dark:border-zinc-200 scale-110 ring-2 ring-offset-1 ring-indigo-500' : 'border-transparent'
                 }`}
-                style={{ backgroundColor: color }}
+                style={{ backgroundColor: color.value }}
               />
             ))}
             <input
@@ -155,13 +142,14 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
               value={gearParams.trailColor}
               onChange={(e) => handleChange('trailColor', e.target.value)}
               className="w-6 h-6 p-0 border-0 rounded-full overflow-hidden cursor-pointer"
+              title="自定义颜色"
             />
           </div>
         </div>
 
         <div className="space-y-2">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Line Width</span>
+            <span>线条宽度</span>
             <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.trailWidth}px</span>
           </label>
           <input
@@ -176,7 +164,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
         <div className="space-y-2">
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
-            <span>Speed</span>
+            <span>旋转速度</span>
             <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.rotationSpeed}x</span>
           </label>
           <input
@@ -201,7 +189,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           } col-span-2`}
         >
           {isAnimating ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          {isAnimating ? 'Pause' : 'Start'}
+          {isAnimating ? '暂停' : '开始'}
         </button>
         
         <button
@@ -209,7 +197,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           className="flex items-center justify-center gap-2 py-2 px-4 rounded-lg font-medium bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-600 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
-          Clear
+          清除画布
         </button>
         
         <button
@@ -217,7 +205,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           className="flex items-center justify-center gap-2 py-2 px-4 rounded-lg font-medium bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-600 transition-colors"
         >
           <Download className="w-4 h-4" />
-          Save
+          保存图片
         </button>
       </div>
     </div>

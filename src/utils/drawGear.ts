@@ -1,7 +1,6 @@
 
 export interface GearDrawOptions {
   module: number;
-  pressureAngle: number; // in degrees
   color: string;
   type: 'external' | 'internal';
   showTooth?: boolean;
@@ -14,7 +13,8 @@ export function drawGear(
   teeth: number,
   options: GearDrawOptions
 ) {
-  const { module, pressureAngle, color, type, showTooth = true } = options;
+  const { module, color, type, showTooth = true } = options;
+  const pressureAngle = 20; // Hardcoded standard pressure angle
   
   // Calculate Radii
   const pitchRadius = (module * teeth) / 2;

@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
+import { Sun, Moon } from 'lucide-react';
 import ControlPanel from './components/ControlPanel';
 import SpirographCanvas from './components/SpirographCanvas';
 import { GearParameters } from './types';
+import { useTheme } from './hooks/useTheme';
 
 function App() {
+  const { theme, toggleTheme } = useTheme();
   const [gearParams, setGearParams] = useState<GearParameters>({
     outerGearTeeth: 96,
     innerGearTeeth: 52,
@@ -12,7 +15,6 @@ function App() {
     trailColor: '#6366f1', // Indigo-500
     trailWidth: 2,
     module: 4,
-    pressureAngle: 20,
     showTooth: true,
   });
 
@@ -48,9 +50,17 @@ function App() {
               </svg>
             </div>
             <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">
-              Spirograph Simulator
+              万花尺模拟器
             </h1>
           </div>
+          
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors text-zinc-600 dark:text-zinc-300"
+            title={theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'}
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
         </div>
       </header>
 
