@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
 import ControlPanel from './components/ControlPanel';
 import SpirographCanvas from './components/SpirographCanvas';
-import GearViewer3D from './components/GearViewer3D';
-import Gear3DPanel from './components/Gear3DPanel';
 import { GearParameters } from './types';
 
 function App() {
   const [gearParams, setGearParams] = useState<GearParameters>({
-    outerGearTeeth: 100,
-    innerGearTeeth: 60,
+    outerGearTeeth: 96,
+    innerGearTeeth: 52,
     holeDistance: 0.6,
     rotationSpeed: 1.0,
-    trailColor: '#ff6b6b',
+    trailColor: '#6366f1', // Indigo-500
     trailWidth: 2,
+    module: 4,
+    pressureAngle: 20,
+    showTooth: true,
   });
 
   const [isAnimating, setIsAnimating] = useState(false);
@@ -20,9 +21,6 @@ function App() {
   const [shouldSave, setShouldSave] = useState(false);
 
   const handleGearChange = (newParams: GearParameters) => {
-    // If major parameters change, we might want to reset? 
-    // Or just let the drawing continue with new physics (which creates interesting artifacts)
-    // For now, just update.
     setGearParams(newParams);
   };
 
@@ -32,85 +30,52 @@ function App() {
 
   const handleClear = () => {
     setShouldClear(true);
-    setIsAnimating(false);
   };
 
   const handleSave = () => {
     setShouldSave(true);
   };
-  
-  const [view, setView] = useState<'spiro' | 'gear3d'>('spiro');
-  const [sectionView, setSectionView] = useState(false);
-  const [showPowerPath, setShowPowerPath] = useState(true);
 
   return (
     <div className="min-h-screen bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-sans overflow-hidden flex flex-col">
-      {/* Header */}
       <header className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 shadow-sm z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
-              S
+            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
             </div>
-            <h1 className="text-xl font-bold tracking-tight">Spirograph Simulator</h1>
+            <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">
+              Spirograph Simulator
+            </h1>
           </div>
-          <nav className="flex items-center gap-4">
-            <button
-              onClick={() => setView('spiro')}
-              className={`text-sm font-medium transition-colors ${view === 'spiro' ? 'text-indigo-600' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'}`}
-            >
-              绘图
-            </button>
-            <button
-              onClick={() => setView('gear3d')}
-              className={`text-sm font-medium transition-colors ${view === 'gear3d' ? 'text-indigo-600' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'}`}
-            >
-              齿轮可视化
-            </button>
-          </nav>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col md:flex-row h-[calc(100vh-4rem)]">
-        {/* Controls Sidebar */}
-        {view === 'spiro' && (
-          <aside className="w-full md:w-auto p-4 md:p-6 md:border-r border-zinc-200 dark:border-zinc-700 overflow-y-auto bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm z-10">
-            <ControlPanel
-              gearParams={gearParams}
-              onGearChange={handleGearChange}
-              isAnimating={isAnimating}
-              onAnimationToggle={handleAnimationToggle}
-              onCanvasClear={handleClear}
-              onImageSave={handleSave}
-            />
-          </aside>
-        )}
-        {view === 'gear3d' && (
-          <aside className="w-full md:w-auto p-4 md:p-6 md:border-r border-zinc-200 dark:border-zinc-700 overflow-y-auto bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm z-10">
-            <Gear3DPanel
-              sectionView={sectionView}
-              onToggleSectionView={() => setSectionView(!sectionView)}
-              showPowerPath={showPowerPath}
-              onTogglePowerPath={() => setShowPowerPath(!showPowerPath)}
-            />
-          </aside>
-        )}
+      <main className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+        <aside className="w-full md:w-auto p-4 md:p-6 md:border-r border-zinc-200 dark:border-zinc-700 overflow-y-auto bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm z-10">
+          <ControlPanel
+            gearParams={gearParams}
+            onGearChange={handleGearChange}
+            isAnimating={isAnimating}
+            onAnimationToggle={handleAnimationToggle}
+            onCanvasClear={handleClear}
+            onImageSave={handleSave}
+          />
+        </aside>
 
         {/* Canvas Area */}
         <section className="flex-1 relative bg-zinc-50 dark:bg-zinc-950 p-4 overflow-hidden">
-           {view === 'spiro' ? (
-             <SpirographCanvas 
-               gearParams={gearParams}
-               isAnimating={isAnimating}
-               shouldClear={shouldClear}
-               onClearComplete={() => setShouldClear(false)}
-               shouldSave={shouldSave}
-               onSaveComplete={() => setShouldSave(false)}
-             />
-           ) : (
-             <GearViewer3D showPowerPath={showPowerPath} sectionView={sectionView} />
-           )}
+          <SpirographCanvas
+            gearParams={gearParams}
+            isAnimating={isAnimating}
+            shouldClear={shouldClear}
+            onClearComplete={() => setShouldClear(false)}
+            shouldSave={shouldSave}
+            onSaveComplete={() => setShouldSave(false)}
+          />
         </section>
       </main>
     </div>

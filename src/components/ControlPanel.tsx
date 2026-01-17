@@ -19,7 +19,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   onCanvasClear,
   onImageSave,
 }) => {
-  const handleChange = (key: keyof GearParameters, value: number | string) => {
+  const handleChange = (key: keyof GearParameters, value: number | string | boolean) => {
     onGearChange({ ...gearParams, [key]: value });
   };
 
@@ -61,6 +61,54 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
             value={gearParams.innerGearTeeth}
             onChange={(e) => handleChange('innerGearTeeth', parseInt(e.target.value))}
             className="w-full h-2 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
+            <span>Module (Size)</span>
+            <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.module}</span>
+          </label>
+          <input
+            type="range"
+            min="1"
+            max="8"
+            step="0.5"
+            value={gearParams.module}
+            onChange={(e) => handleChange('module', parseFloat(e.target.value))}
+            className="w-full h-2 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 flex justify-between">
+            <span>Pressure Angle</span>
+            <span className="text-indigo-600 dark:text-indigo-400 font-bold">{gearParams.pressureAngle}°</span>
+          </label>
+          <div className="flex gap-2">
+             {[14.5, 20, 25].map(angle => (
+               <button
+                 key={angle}
+                 onClick={() => handleChange('pressureAngle', angle)}
+                 className={`flex-1 py-1 text-xs rounded-md border transition-colors ${
+                   gearParams.pressureAngle === angle 
+                     ? 'bg-indigo-600 text-white border-indigo-600' 
+                     : 'border-zinc-300 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-400 dark:hover:bg-zinc-700'
+                 }`}
+               >
+                 {angle}°
+               </button>
+             ))}
+          </div>
+        </div>
+        
+        <div className="flex items-center justify-between">
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Show Tooth Details</label>
+          <input 
+            type="checkbox" 
+            checked={gearParams.showTooth} 
+            onChange={(e) => handleChange('showTooth', e.target.checked)}
+            className="rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
           />
         </div>
       </div>
